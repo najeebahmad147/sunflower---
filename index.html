@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>my first website</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+      body {
+        text-align: center;
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #1b1800, #2b2500, #111111);
+        color: white;
+        min-height: 100vh;
+        margin: 0;
+        overflow-x: hidden;
+      }
+
+      /* Sunflower Decorated Title */
+      .sunflower-title {
+        color: #FFDA03;
+        font-size: 32px;
+        text-shadow: 0 0 10px rgba(255, 218, 3, 0.6);
+        margin-top: 20px;
+      }
+
+      /* Flower Bouquet Button */
+      .bouquet-btn {
+        background: linear-gradient(135deg, #ffd700, #ff9900);
+        border: 3px solid #fff;
+        border-radius: 50px;
+        color: #222;
+        padding: 15px 30px;
+        font-size: 20px;
+        font-weight: bold;
+        cursor: pointer;
+        box-shadow: 0 4px 15px rgba(255, 215, 0, 0.5);
+        transition: transform 0.2s, box-shadow 0.2s;
+        margin-top: 20px;
+      }
+
+      .bouquet-btn:hover {
+        transform: scale(1.08);
+        box-shadow: 0 6px 20px rgba(255, 215, 0, 0.9);
+      }
+
+      /* Floating Sunflower */
+      .floating-sunflower {
+        position: absolute;
+        font-size: 45px;
+        cursor: pointer;
+        z-index: 100;
+        user-select: none;
+        animation: floatUp 5s linear infinite alternate;
+      }
+
+      /* Floating Animation */
+      @keyframes floatUp {
+        0% { transform: translateY(0px) rotate(0deg); }
+        50% { transform: translateY(-35px) rotate(15deg); }
+        100% { transform: translateY(-70px) rotate(-15deg); }
+      }
+
+      /* Firework Effect */
+      .firework {
+        position: absolute;
+        font-size: 30px;
+        pointer-events: none;
+        animation: popCracker 0.5s ease-out forwards;
+      }
+
+      @keyframes popCracker {
+        0% { transform: scale(0.2); opacity: 1; }
+        50% { transform: scale(1.5); opacity: 0.8; }
+        100% { transform: scale(2); opacity: 0; }
+      }
+
+      /* Sunflower Yellow Text */
+      .result-text {
+        position: absolute;
+        color: #FFDA03;
+        font-weight: bold;
+        font-size: 24px;
+        text-shadow: 2px 2px 5px black;
+        animation: fadeIn 0.4s ease-in;
+        white-space: nowrap;
+      }
+
+      @keyframes fadeIn {
+        from { opacity: 0; transform: scale(0.5); }
+        to { opacity: 1; transform: scale(1); }
+      }
+    </style>
+</head>
+<body>
+
+    <h1 class="sunflower-title">🌻 🌻 welcome to sunflower website 🌻 🌻</h1>
+    <h2>I am katsuma san</h2>
+    <p>katsuma curse of the first bloodline</p>
+    <h3>gallery access</h3>
+
+    <button id="btn" class="bouquet-btn">🌸 💐 Click Here 💐 🌸</button>
+
+    <script>
+      const myBtn = document.getElementById('btn');
+
+      // 1. Words Sequence List ("bewakoof" replaced with "Best artist")
+      const wordsList = [
+        "Best artist",
+        "baka yoro",
+        "cute kiddo",
+        "intelligent",
+        "artist",
+        "noice",
+        "study",
+        "representation",
+        "Arisa",
+        "katsuma",
+        "anime",
+        "alisha",
+        "artist"
+      ];
+
+      let wordIndex = 0;
+
+      myBtn.addEventListener('click', function() {
+        // Floating Sunflower Create Karna
+        const flower = document.createElement('div');
+        flower.className = 'floating-sunflower';
+        flower.innerText = '🌻';
+
+        const randomX = Math.floor(Math.random() * (window.innerWidth - 80));
+        const randomY = Math.floor(Math.random() * (window.innerHeight - 150)) + 50;
+        flower.style.left = randomX + 'px';
+        flower.style.top = randomY + 'px';
+
+        flower.addEventListener('click', function() {
+          const mainX = parseInt(flower.style.left);
+          const mainY = parseInt(flower.style.top);
+
+          flower.remove();
+
+          // Cracker Effect
+          const cracker = document.createElement('div');
+          cracker.className = 'firework';
+          cracker.innerText = '💥✨🎆';
+          cracker.style.left = mainX + 'px';
+          cracker.style.top = mainY + 'px';
+          document.body.appendChild(cracker);
+
+          const currentWord = wordsList[wordIndex];
+          wordIndex = (wordIndex + 1) % wordsList.length;
+
+          // 0.4s Baad 5 Jagah Text Dikhana
+          setTimeout(function() {
+            cracker.remove();
+
+            // Screen par 5 alag-alag spots par text show karne ka loop
+            for (let i = 0; i < 5; i++) {
+              const text = document.createElement('div');
+              text.className = 'result-text';
+              text.innerText = currentWord;
+
+              // Center ke aas-paas 5 alag-alag random coordinates
+              const offsetX = (Math.random() - 0.5) * 250;
+              const offsetY = (Math.random() - 0.5) * 250;
+
+              let finalX = Math.max(10, Math.min(window.innerWidth - 120, mainX + offsetX));
+              let finalY = Math.max(10, Math.min(window.innerHeight - 50, mainY + offsetY));
+
+              text.style.left = finalX + 'px';
+              text.style.top = finalY + 'px';
+              document.body.appendChild(text);
+            }
+          }, 400);
+        });
+
+        document.body.appendChild(flower);
+      });
+    </script>
+
+</body>
+</html>
